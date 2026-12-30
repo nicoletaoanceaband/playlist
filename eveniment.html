@@ -165,6 +165,7 @@ html.night .mod .moon{opacity:1;transform:rotate(0) scale(1)}
 .ok p{text-align:center}
 @media (max-width:420px){:root{--col:48px}body{font-size:17px}.grp .r.sub .n,.grp .gt .n{padding-left:10px}.h{font-size:11.5px}.n{font-size:15.5px;padding-left:10px}.c span{width:21px;height:21px}}
 @media (max-width:350px){:root{--col:44px}.h{font-size:11px}}
+#miri::placeholder{font-size:clamp(12.5px,3.4vw,17px)}
 </style>
 </head>
 <body>
@@ -175,7 +176,7 @@ html.night .mod .moon{opacity:1;transform:rotate(0) scale(1)}
 <p class="subt">preferințe</p>
 <div class="line"></div>
 
-<h2 class="center">Construim împreună<br>coloana sonoră a evenimentului</h2>
+<h2 class="center">Construim împreună<br>coloana sonoră a acestui eveniment special!</h2>
 <p>Ne dorim ca muzica să reflecte preferințele dumneavoastră, să fie pe placul invitaților și să creeze atmosfera potrivită pe tot parcursul evenimentului.</p>
 
 <h3 class="gold">Cum alegeți repertoriul?</h3>
@@ -202,8 +203,8 @@ html.night .mod .moon{opacity:1;transform:rotate(0) scale(1)}
 <p class="note">Dacă vă plac toate piesele noastre și preferați să lăsați alegerea în seama experienței noastre, nu este nevoie să bifați nimic din playlist. La finalul playlistului găsiți o căsuță unde puteți bifa că<br>VĂ PLAC TOATE PIESELE,<br>iar dedesubt va fi un loc unde ne puteți scrie<br>alte detalii muzicale despre eveniment.</p>
 
 <form id="f" autocomplete="on" novalidate>
-<label class="f" for="miri">Numele dumneavoastră <span class="req">*</span></label>
-<input type="text" id="miri" name="Numele vostru">
+<label class="f" for="miri">Numele <span class="req">*</span></label>
+<input type="text" id="miri" name="Numele vostru" placeholder="Ex.: numele companiei, sărbătoritului, brandului, evenimentului">
 <label class="f" for="data">Data evenimentului <span class="req">*</span></label>
 <div class="dw"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8.5" cy="14.5" r="1.1" fill="currentColor"/><circle cx="12" cy="14.5" r="1.1" fill="currentColor"/><circle cx="15.5" cy="14.5" r="1.1" fill="currentColor"/></svg><input type="date" id="data" name="Data nunții"><span class="dph">Alegeți data</span></div>
 <label class="f" for="em">Emailul dumneavoastră <span class="req">*</span></label>
@@ -294,7 +295,7 @@ f.addEventListener('submit',async e=>{
   e.preventDefault();
   const msg=document.getElementById('msg'),btn=document.getElementById('send');
   // obligatorii: numele, data, emailul — la Trimite le spunem ce lipsește (26 nov)
-  const need=[['miri','numele dumneavoastră'],['data','data evenimentului'],['em','emailul dumneavoastră']];
+  const need=[['miri','numele'],['data','data evenimentului'],['em','emailul dumneavoastră']];
   const miss=[];document.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));document.querySelectorAll('.hint').forEach(x=>x.remove());
   need.forEach(([id,lab])=>{const el=document.getElementById(id);const v=el.value.trim();const ok=id==='em'?/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v):!!v;if(!ok){miss.push(lab);el.classList.add('bad');const h=document.createElement('div');h.className='hint';h.textContent=id==='em'&&v?'Emailul nu pare corect.':'Nu ați completat '+lab+'.';(id==='data'?el.parentElement:el).after(h)}});
   if(miss.length){msg.className='msg err';msg.textContent='Nu ați completat: '+miss.join(', ')+'. Vă rugăm să completați, apoi apăsați din nou „Trimite playlistul”.';const first=document.querySelector('.bad');first.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>first.focus({preventScroll:true}),500);return}
