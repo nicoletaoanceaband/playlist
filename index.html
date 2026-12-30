@@ -85,6 +85,7 @@ textarea{min-height:110px;resize:vertical}
 .t.tort .n{font-size:18px}
 .t.tort .c span{width:30px;height:30px}
 .t.tort .c small{font-size:12px}
+#tp{padding:12px 12px 16px;border-bottom:1px solid var(--line,#8884);box-shadow:inset 3px 0 0 var(--gold,#B8955A)}#tp .f{margin-top:0}
 .r.r3{grid-template-columns:minmax(0,1fr) repeat(3,calc(var(--col) + 8px))}
 .r.r1{grid-template-columns:minmax(0,1fr) calc(var(--col) + 8px);cursor:pointer}
 .f2{font-weight:600;font-size:19px;margin:22px 0 8px;text-align:left}
@@ -249,12 +250,10 @@ html.night .mod .moon{opacity:1;transform:rotate(0) scale(1)}
 <textarea id="djnu" name="Piese pe care să nu le pună DJ-ul" placeholder="De exemplu: Dansul pinguinului, El Meneaíto, Macarena."></textarea>
 
 <h2>Momentul tortului</h2>
-<div class="t tort"><div class="r r3"><div class="n"><b>1. Doriți „La mulți ani” la tort?</b></div><label class="c l"><input type="radio" name="La mulți ani la tort" value="Da"><small>Da</small><span></span></label><label class="c l"><input type="radio" name="La mulți ani la tort" value="Nu"><small>Nu</small><span></span></label><label class="c l"><input type="radio" name="La mulți ani la tort" value="Vedem acolo"><small>Vedem acolo</small><span></span></label></div></div>
-<p class="f2">2. Ce piesă vă doriți la tort? <i class="f3">(pe lângă „La mulți ani”, în cazul în care l-ați ales)</i></p>
-<div class="t tort"><label class="r r1"><span class="n"><b>Live, cu trupa:</b> o piesă din playlistul nostru</span><span class="c"><input type="radio" name="Piesa la tort: live sau DJ" value="Live, cu trupa"><span></span></span></label><label class="r r1"><span class="n"><b>Pusă de DJ:</b> orice piesă vă doriți</span><span class="c"><input type="radio" name="Piesa la tort: live sau DJ" value="Pusă de DJ"><span></span></span></label><label class="r r1"><span class="n"><b>Fără altă piesă</b></span><span class="c"><input type="radio" name="Piesa la tort: live sau DJ" value="Fără altă piesă"><span></span></span></label></div>
-<label class="f" for="tort">Numele piesei</label>
-<input type="text" id="tort" name="Piesa pentru tort" placeholder="Ex.: Pentru totdeauna">
-<p class="it" style="margin-top:8px">Dacă ați ales și „La mulți ani”, piesa vine imediat după.</p>
+<p class="f2">Ce vă doriți la tort? <i class="f3">(alegeți o singură variantă)</i></p>
+<div class="t tort"><label class="r r1"><span class="n"><span><b>Doar „La mulți ani”</b></span></span><span class="c"><input type="radio" name="Varianta la tort" value="LMA"><span></span></span></label><label class="r r1"><span class="n"><span><b>„La mulți ani” + o piesă cântată live de trupă</b><br><i class="f3">(din playlistul nostru)</i></span></span><span class="c"><input type="radio" name="Varianta la tort" value="LMA+T"><span></span></span></label><label class="r r1"><span class="n"><span><b>„La mulți ani” + o piesă pusă de DJ</b><br><i class="f3">(orice piesă vă doriți)</i></span></span><span class="c"><input type="radio" name="Varianta la tort" value="LMA+D"><span></span></span></label><label class="r r1"><span class="n"><span><b>Doar o piesă cântată live de trupă, fără „La mulți ani”</b><br><i class="f3">(din playlistul nostru)</i></span></span><span class="c"><input type="radio" name="Varianta la tort" value="T"><span></span></span></label><label class="r r1"><span class="n"><span><b>Doar o piesă pusă de DJ, fără „La mulți ani”</b><br><i class="f3">(orice piesă vă doriți)</i></span></span><span class="c"><input type="radio" name="Varianta la tort" value="D"><span></span></span></label></div>
+<div id="tp" style="display:none"><label class="f" for="tort">Numele piesei pentru tort<br><i class="f3" id="tpx"></i></label>
+<input type="text" id="tort" name="Piesa pentru tort" placeholder="Ex.: Pentru totdeauna"></div>
 
 <p class="note" style="font-weight:400"><b>IMPORTANT</b>: Trupa cântă doar piesele din playlist, nu preia dedicații și nu acceptă solicitări muzicale sau indicații din partea invitaților. Pe durata evenimentului, vor fi luate în considerare<br>exclusiv solicitările mirilor.</p>
 
@@ -289,7 +288,12 @@ modBtn.addEventListener('click',()=>{modBtn.classList.remove('puls');const n=doc
 const KEY = 'nob-playlist-ciorna';
 const f = document.getElementById('f');
 // rândul bifat se colorează ușor
-function paint(){document.querySelectorAll('.r').forEach(r=>r.classList.toggle('on',!!r.querySelector('input:checked')))}
+function paint(){document.querySelectorAll('.r').forEach(r=>r.classList.toggle('on',!!r.querySelector('input:checked')));
+  // tortul: căsuța „Numele piesei” apare doar la variantele cu piesă (30 dec)
+  const tp=document.getElementById('tp');if(tp){const v=(f.querySelector('[name="Varianta la tort"]:checked')||{}).value||'';tp.style.display=/[TD]$/.test(v)?'':'none';
+    // căsuța stă chiar sub varianta aleasă, ca să fie la ochi
+    if(/[TD]$/.test(v)){const row=f.querySelector('[name="Varianta la tort"]:checked').closest('.r');if(row.nextElementSibling!==tp)row.after(tp)}
+    document.getElementById('tpx').textContent=/T$/.test(v)?'(cântată live de trupă, doar din piesele aflate în playlist)':'(pusă de DJ, orice vă doriți, doar numele + artist sau link)'}}
 // ciorna se păstrează în telefon dacă mirii închid pagina
 function save(){try{const o={};new FormData(f).forEach((v,k)=>o[k]=v);localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
 function load(){try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');for(const [k,v] of Object.entries(o)){const els=f.querySelectorAll(`[name="${CSS.escape(k)}"]`);els.forEach(el=>{if(el.type==='radio'||el.type==='checkbox')el.checked=(el.value===v);else el.value=v})}}catch(e){}paint()}
@@ -310,9 +314,10 @@ f.addEventListener('submit',async e=>{
   if(miss.length){msg.className='msg err';msg.textContent='Nu ați completat: '+miss.join(', ')+'. Vă rugăm să completați, apoi apăsați din nou „Trimite playlistul”.';const first=document.querySelector('.bad');first.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>first.focus({preventScroll:true}),500);return}
   msg.className='msg';
   const data={};new FormData(f).forEach((v,k)=>{if(String(v).trim())data[k]=v});
-  // tortul: „live sau DJ” ajunge în același rând cu numele piesei, ca să apară în email (30 dec)
-  const TQ='Piesa la tort: live sau DJ',TN='Piesa pentru tort';if(data[TQ]){data[TN]=data[TQ]+(data[TN]?': '+data[TN]:'');delete data[TQ]}
-  const order=[...new Set([...f.elements].map(x=>x.name).filter(Boolean))];
+  // tortul: „live sau DJ” și „La mulți ani”: varianta aleasă ajunge în email pe cele două rânduri știute de script (30 dec)
+  const TQ='Varianta la tort',TN='Piesa pentru tort',tv=data[TQ]||'',tn=data[TN];delete data[TQ];delete data[TN];
+  if(tv){data['La mulți ani la tort']=/^LMA/.test(tv)?'Da':'Nu';data[TN]=/T$/.test(tv)?'Live, cu trupa'+(tn?': '+tn:''):/D$/.test(tv)?'Pusă de DJ'+(tn?': '+tn:''):'Fără altă piesă'}
+  const order=[...new Set([...f.elements].map(x=>x.name).filter(Boolean).flatMap(n=>n==='Varianta la tort'?['La mulți ani la tort']:[n]))];
   const sections={};f.querySelectorAll('.sec input[type=radio]').forEach(i=>{sections[i.name]=i.closest('.sec').querySelector('h3').textContent.trim()});
   if(!ENDPOINT){msg.textContent='Pagina de test: trimiterea nu e încă legată.';console.log(data);return}
   btn.disabled=true;msg.textContent='Se trimite…';
